@@ -1,6 +1,7 @@
 README.md
 pyproject.toml
 src/wechat_ai_reply/__init__.py
+src/wechat_ai_reply/embedded_keys_local.py
 src/wechat_ai_reply/main.py
 src/wechat_ai_reply.egg-info/PKG-INFO
 src/wechat_ai_reply.egg-info/SOURCES.txt
@@ -16,6 +17,7 @@ src/wechat_ai_reply/domain/states.py
 src/wechat_ai_reply/infrastructure/__init__.py
 src/wechat_ai_reply/infrastructure/credentials.py
 src/wechat_ai_reply/infrastructure/database.py
+src/wechat_ai_reply/infrastructure/embedded.py
 src/wechat_ai_reply/infrastructure/llm.py
 src/wechat_ai_reply/infrastructure/wechat.py
 src/wechat_ai_reply/presentation/__init__.py

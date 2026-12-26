@@ -32,14 +32,12 @@ jobs:
           python-version: '3.11'
 
       - name: Install
-        run: |
-          pip install -e ".[hotkeys]"
-          pip install pyinstaller
+        run: pip install -e ".[hotkeys,dev]"
 
       - name: Tests (gate)
         env:
           QT_QPA_PLATFORM: offscreen
-        run: pytest -q
+        run: python -m pytest -q
 
       - name: Build (with embedded keys)
         env:
