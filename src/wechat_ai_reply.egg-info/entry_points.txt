@@ -1,0 +1,2 @@
+[console_scripts]
+wechat-ai-reply = wechat_ai_reply.main:main

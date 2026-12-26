@@ -1,0 +1,10 @@
+# 本地/构建期内置密钥(git-ignored, 严禁提交)
+src/wechat_ai_reply/embedded_keys_local.py
+src/wechat_ai_reply/embedded_keys_build.py
+.venv/
+dist/
+build/
+*.spec.bak
+__pycache__/
+*.pyc
+.pytest_cache/

@@ -1,0 +1,16 @@
+Metadata-Version: 2.4
+Name: wechat-ai-reply
+Version: 0.1.0
+Summary: Windows 微信 AI 回复建议助手（不自动发送）
+Requires-Python: >=3.11
+Requires-Dist: PySide6>=6.6
+Requires-Dist: httpx>=0.27
+Requires-Dist: keyring>=24
+Provides-Extra: wechat
+Requires-Dist: wxauto; extra == "wechat"
+Provides-Extra: hotkeys
+Requires-Dist: pynput>=1.7; extra == "hotkeys"
+Provides-Extra: dev
+Requires-Dist: pytest>=8; extra == "dev"
+Requires-Dist: pytest-qt>=4; extra == "dev"
+Requires-Dist: pyinstaller>=6; extra == "dev"

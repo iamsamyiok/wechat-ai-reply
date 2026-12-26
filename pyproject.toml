@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wechat-ai-reply"
+version = "0.1.0"
+description = "Windows 微信 AI 回复建议助手（不自动发送）"
+requires-python = ">=3.11"
+dependencies = ["PySide6>=6.6", "httpx>=0.27", "keyring>=24"]
+
+[project.optional-dependencies]
+wechat = ["wxauto"]          # 可选：微信 3.9.x UIA 接入（已停维护，见 docs/reuse）
+hotkeys = ["pynput>=1.7"]    # 可选：全局快捷键
+dev = ["pytest>=8", "pytest-qt>=4", "pyinstaller>=6"]
+
+[project.scripts]
+wechat-ai-reply = "wechat_ai_reply.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

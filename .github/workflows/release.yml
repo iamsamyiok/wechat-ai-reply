@@ -1,0 +1,65 @@
+# 多端发布: tag v* → 三平台 PyInstaller portable → GitHub Release
+# 密钥注入: repo secrets ARK_API_KEY / SILICONFLOW_API_KEY → 构建期生成 embedded_keys_build.py(不进 git/产物日志)
+name: Release portable
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            artifact: WeChatAIReplyAssistant-windows-portable.zip
+          - os: ubuntu-latest
+            artifact: WeChatAIReplyAssistant-linux-portable.tar.gz
+          - os: macos-latest
+            artifact: WeChatAIReplyAssistant-macos-portable.tar.gz
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install
+        run: |
+          pip install -e ".[hotkeys]"
+          pip install pyinstaller
+
+      - name: Tests (gate)
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: pytest -q
+
+      - name: Build (with embedded keys)
+        env:
+          WAIR_EMBED_KEYS: '1'
+          ARK_API_KEY: ${{ secrets.ARK_API_KEY }}
+          SILICONFLOW_API_KEY: ${{ secrets.SILICONFLOW_API_KEY }}
+        run: pyinstaller WeChatAIReplyAssistant.spec
+
+      - name: Pack (windows zip)
+        if: matrix.os == 'windows-latest'
+        shell: pwsh
+        run: Compress-Archive -Path dist/WeChatAIReplyAssistant/* -DestinationPath ${{ matrix.artifact }}
+
+      - name: Pack (linux/macos tar.gz)
+        if: matrix.os != 'windows-latest'
+        run: tar czf ${{ matrix.artifact }} -C dist WeChatAIReplyAssistant
+
+      - name: Upload to Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ matrix.artifact }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
