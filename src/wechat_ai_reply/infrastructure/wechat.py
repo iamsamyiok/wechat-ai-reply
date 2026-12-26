@@ -59,10 +59,13 @@ class WxautoAdapter(WeChatAdapter):
             self.status, self.detail = AdapterStatus.DISCONNECTED, "非 Windows 环境，wxauto 不可用"
             return self.status
         try:
-            import wxauto  # 可选依赖，未装则明确报错
+            import wxauto  # 可选依赖(经典包已从 PyPI 下架)
         except ImportError:
-            self.status, self.detail = AdapterStatus.DISCONNECTED, "未安装 wxauto（可选依赖），微信未连接"
-            return self.status
+            try:
+                import wxautoz as wxauto  # 社区接棒叉: API 与经典版兼容, 支持微信 3.9.8+
+            except ImportError:
+                self.status, self.detail = AdapterStatus.DISCONNECTED, "未安装 wxauto/wxautoz（可选依赖），微信未连接"
+                return self.status
         try:
             self.status = AdapterStatus.CONNECTING
             self._wx = wxauto.WeChat()
